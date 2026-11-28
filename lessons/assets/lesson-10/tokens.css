@@ -1,0 +1,16 @@
+/* Urwin Homeschool · Lesson 10 · merged tokens for both kids (built by lesson-builder) */
+.theme-little-carpenter{ --accent:#3F5A2E; --accent-2:#B23A2E; --soft:#F6F0E4; }
+.theme-reading-music{ --accent:#5A2D82; --accent-2:#B07A12; --soft:#F7F2EA; }
+.kid-logan.lesson-10{ --hero:url(../lesson-10-logan/logan-hero.png); }
+.kid-savannah.lesson-10{ --hero:url(../lesson-10-savannah/savannah-hero.png); }
+/* Phone hero band. The url() is used in this same file on purpose (Chromium resolves it against this sheet). */
+.kid-logan.lesson-10{ --hero-img-phone:url(../lesson-10-logan/lesson-10-logan-hero-phone.webp); }
+.kid-savannah.lesson-10{ --hero-img-phone:url(../lesson-10-savannah/lesson-10-savannah-hero-phone.webp); }
+@media (max-width:500px){
+  .lesson-10.lessonpage{ --hero-band:1; --hero-band-ratio:1.6; }
+  .lesson-10.lessonpage .hero{ background:var(--hero-img-phone) center top/100% auto no-repeat,var(--card); }
+}
+/* Light Christmas touch (Randall, Nov 28): Logan evergreen + holly red, Savannah Advent purple + gold with an evergreen rule */
+.lesson-10.kid-logan.lessonpage .hero{box-shadow:inset 0 -6px 0 #B23A2E}
+.lesson-10.kid-savannah.lessonpage .hero{box-shadow:inset 0 -4px 0 #2F5D45}
+.lesson-10.lessonpage .paper.sec>h2{border-bottom:2px solid color-mix(in srgb,var(--accent-2) 45%,transparent);padding-bottom:6px}

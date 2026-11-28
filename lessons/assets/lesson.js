@@ -38,29 +38,31 @@ cs.append(cl,rs,stamp);app.append(cs);cc();
 const tb=D.teacher_box,dt=el('details','teacher');dt.append(el('summary',null,'For Parents: plan for today'));
 const add=(l,t)=>{const p=el('p');p.append(el('b',null,l+' '),document.createTextNode(t));dt.append(p)};
 add('Who:',tb.who);add('Materials:',tb.materials.join('; '));const ol=el('ol');tb.steps.forEach(s=>ol.append(el('li',null,s)));dt.append(el('b',null,'Steps:'),ol);
-add('What done looks like:',tb.done_looks_like);add('Standard check:',tb.standard_check);add('Advanced stretch:',tb.advanced_stretch);app.append(dt);
+add('What done looks like:',tb.done_looks_like);add('Standard check:',tb.standard_check);add('Advanced stretch:',tb.advanced_stretch);if(D.parent_notes&&D.parent_notes.length)add('Notes:',D.parent_notes.join(' '));if(D.sessions&&D.sessions.length){dt.append(el('b',null,'Sessions:'));const so=el('ol','tsess');D.sessions.forEach(x=>{const li=el('li');li.append(el('b',null,x.name+(x.minutes?' ('+x.minutes+' min)':'')+': '),document.createTextNode([x.goal,x.where].filter(Boolean).join(' · ')));if(x.steps&&x.steps.length){const u=el('ul');x.steps.forEach(t=>u.append(el('li',null,t)));li.append(u)}so.append(li)});dt.append(so)}const tl=(l,a)=>{if(a&&a.length){dt.append(el('b',null,l));const u=el('ul','tlist');a.forEach(t=>u.append(el('li',null,t)));dt.append(u)}};tl('Shopping list:',D.shopping_list);tl('Cut list (Dad cuts every piece):',D.cut_list);if(D.parent_guide){const gp=el('p','pguide');const ga=el('a',null,D.parent_guide_label||'Open the one-page parent guide (PDF)');ga.href=AD+D.parent_guide;ga.target='_blank';ga.rel='noopener';gp.append(ga);dt.append(gp)}app.append(dt);
 // sections
 D.sections.forEach(s=>{const p=el('section','paper sec');p.id=s.id;const t=s.tag||'';
  p.append(el('span','tag'+(/ADV/.test(t)?' adv':/OPTIONAL/.test(t)?' optional':''),t),el('h2',null,s.title));
- if(s.banner&&!s.panels)p.append(pic(s.banner,'','banner'));
+ if(s.banner&&!s.panels)p.append(pic(s.banner,s.banner_alt||'','banner'));
  if(s.encouragement)p.append(el('p','enc',s.encouragement));
  if(s.hint)p.append(el('p','hint','Strategy hint: '+s.hint));
- if(s.verse)p.append(verseCard(s));
+ if(s.verse)p.append(verseCard(s));if(s.more_scripture)p.append(moreCard(s.more_scripture));
  if(s.pages)p.append(story(s));
  if(s.layout==='thermo'){const row=el('div','thermos');const qs=s.questions.filter(q=>q.figure&&q.figure.kind==='thermo');
   qs.forEach(q=>row.append(question(q,s)));p.append(row);s.questions.filter(q=>!qs.includes(q)).forEach(q=>p.append(question(q,s)))}
  else s.questions.forEach(q=>p.append(question(q,s)));
- app.append(p)});
+ if(s.checklist&&s.checklist.length)p.append(checklist(s));app.append(p)});
 // faith card (lesson-05+): verse, reference, a 'Hear it' button, a labeled helper line, and short labeled lines
 function verseCard(s){const v=s.verse;const c=el('figure','verse');c.append(el('blockquote','vtext',v.text),el('figcaption','vref',v.ref+(v.version?' ('+v.version+')':'')));
  if('speechSynthesis' in window&&window.SpeechSynthesisUtterance){const b=el('button','linkbtn hear','Hear it');b.type='button';b.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(v.speak||(v.text+' '+v.ref));u.rate=.85;speechSynthesis.speak(u)}catch(e){}};c.append(b)}
  if(s.helper)c.append(el('p','vhelp',s.helper));
  (s.card_lines||[]).forEach(l=>{const q=el('p','vline');q.append(el('b',null,l.label+' '),document.createTextNode(l.text));c.append(q)});return c}
+function moreCard(m){const c=el('figure','verse more');if(m.label)c.append(el('p','vlabel',m.label));c.append(el('blockquote','vtext',m.text),el('figcaption','vref',m.ref+(m.version?' ('+m.version+')':'')));if(m.helper)c.append(el('p','vhelp',m.helper));return c}
+function checklist(s){const k='check.'+s.id,st=ld(k,{});const w=el('div','gchk');w.append(el('h3','p',s.checklist_title||'Check when done'));const l=el('div','chlist');s.checklist.forEach(c=>{const b=el('button','chore');b.type='button';b.setAttribute('role','checkbox');const bx=el('img','bx');bx.alt='';b.append(bx,el('span','lb',c.label));const up=()=>{const on=!!st[c.id];b.classList.toggle('on',on);b.setAttribute('aria-checked',on);bx.src=UI+'checkbox-'+(on?'checked':'unchecked')+'.svg'};up();b.onclick=()=>{st[c.id]=!st[c.id];if(!st[c.id])delete st[c.id];sv(k,st);up()};l.append(b)});w.append(l);return w}
 function story(s){const w=el('div','reader');const art=el('div','panel');const st=el('div','story');const pager=el('div','pager');
  const pv=el('button','linkbtn');pv.append(icon('chevron-left'),document.createTextNode(' Back'));const nx=el('button','btn'),dots=el('div','dots');
  pv.type=nx.type='button';let i=Math.min(ld('story.'+s.id,0),s.pages.length-1);const word=kid==='savannah'?'Chapter':'Part';
  s.pages.forEach(()=>dots.append(el('i')));
- const r=()=>{art.textContent='';if(s.panels&&s.panels[i])art.append(pic(s.panels[i],'Story picture '+(i+1)));
+ const r=()=>{art.textContent='';if(s.panels&&s.panels[i])art.append(pic(s.panels[i],(s.panel_alts&&s.panel_alts[i])||'Story picture '+(i+1)));
   st.textContent='';st.append(el('div','pn',word+' '+(i+1)+' of '+s.pages.length),el('p',null,s.pages[i]));
   [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));pv.style.visibility=i==0?'hidden':'visible';
   nx.textContent=i==s.pages.length-1?'Done reading':'Next';nx.append(icon(i==s.pages.length-1?'check':'chevron-right','ico w'));sv('story.'+s.id,i)};
