@@ -132,6 +132,8 @@
     $("reader").hidden = false;
     document.body.classList.add("reading");
     $("reader-title").textContent = comic.title;
+    var an = $("btn-animated");
+    if (an) { an.hidden = comic.id !== "the-snowy-thankful-jar"; }
     if (firstOpen) {
       thumbsVisible = true;
       chromeVisible = true;

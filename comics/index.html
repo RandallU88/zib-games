@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <title>The Urwins · Urwin Comic Book</title>
 <link rel="stylesheet" href="../hs-home.css?v=1">
-<link rel="stylesheet" href="comics.css?v=1">
+<link rel="stylesheet" href="comics.css?v=2">
 </head>
 <body>
   <div id="shelf" class="shelf-page">
@@ -37,6 +37,11 @@
       <div class="rule" aria-hidden="true"><span>&#10022;</span></div>
     </header>
     <main class="wrap">
+      <section class="shelf-block" aria-labelledby="animated-heading">
+        <h2 id="animated-heading" class="section-title">New: animated with your own voice</h2>
+        <a class="btn-complete" href="snowy-jar/">The Snowy Thankful Jar, animated</a>
+        <p class="series-blurb" style="margin-top:10px">Page turns, falling snow and a glowing jar. Record your own narration, saved only on your device.</p>
+      </section>
       <section class="shelf-block" aria-labelledby="singles-heading">
         <h2 id="singles-heading" class="section-title">The shelf</h2>
         <div class="covers" id="covers"></div>
@@ -61,6 +66,7 @@
         <p class="page-counter" id="page-counter" aria-live="polite">Page 1 of 1</p>
       </div>
       <div class="reader-right">
+        <a class="bar-btn icon-btn" id="btn-animated" href="snowy-jar/" hidden aria-label="Open the animated version with family narration">Animated</a>
         <button type="button" class="bar-btn icon-btn" id="btn-thumbs" aria-label="Show or hide page thumbnails" aria-pressed="true" title="Pages">Pages</button>
         <button type="button" class="bar-btn icon-btn" id="btn-full" aria-label="Enter fullscreen" title="Fullscreen">Full</button>
       </div>
@@ -84,7 +90,7 @@
     </div>
   </div>
 
-  <script src="comics.js?v=1"></script>
+  <script src="comics.js?v=2"></script>
   <script src="../hs-home.js?v=1" defer></script>
 </body>
 </html>

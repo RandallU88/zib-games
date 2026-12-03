@@ -118,3 +118,5 @@ body.reading{overflow:hidden;touch-action:none}
   .thumbs button{width:42px}
   .thumbs button img{height:56px}
 }
+#btn-animated{display:inline-flex;align-items:center;text-decoration:none}
+#btn-animated[hidden]{display:none}
