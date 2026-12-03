@@ -59,7 +59,7 @@ button,a.btn{font:inherit;color:inherit;touch-action:manipulation}
 .dots i{width:8px;height:8px;border-radius:50%;background:rgba(201,160,74,.3)}
 .dots i.on{background:#E2C06E;transform:scale(1.25)}
 /* Recorder sheet */
-.sheet{flex:none;max-height:52%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:#17120b;border-top:2px solid rgba(201,160,74,.7);user-select:none}
+.sheet{flex:none;max-height:52%;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:#17120b;border-top:2px solid rgba(201,160,74,.7);user-select:none}
 .sheet[hidden]{display:none}
 .sheet-inner{padding:12px var(--sr) 18px var(--sl);max-width:620px;margin:0 auto}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -75,13 +75,13 @@ button,a.btn{font:inherit;color:inherit;touch-action:manipulation}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;min-height:52px;border-radius:14px;border:1.5px solid rgba(201,160,74,.7);background:rgba(20,14,8,.9);color:#f3dfa8;font-weight:800;font-size:16px;cursor:pointer}
 .seg button[aria-checked=true]{background:#C9A04A;color:#241a06}
-.prompt{list-style:none;margin:0;padding:10px 12px;border-radius:14px;background:#0e0a06;border:1px solid rgba(201,160,74,.3);max-height:200px;overflow-y:auto;font-size:17px;line-height:1.45}
+.prompt{list-style:none;margin:0;padding:10px 12px;border-radius:14px;background:#0e0a06;border:1px solid rgba(201,160,74,.3);min-height:calc(3 * 1.45em + 24px);max-height:min(240px,42vh);overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:17px;line-height:1.45}
 .prompt li{padding:6px 8px;border-radius:8px;color:#d9ccaa;display:grid;grid-template-columns:48px 1fr;gap:8px}
 .prompt li.on{background:rgba(201,160,74,.28);color:#fff}
 .prompt .pt{font-size:12px;font-weight:800;color:var(--ugold2);padding-top:4px}
 .prompt .pw{font-size:12px;font-weight:800;color:var(--muted);display:block}
 .prompt .pn{display:block;font-size:13px;font-style:italic;color:#a99a78}
-.recbox{position:sticky;bottom:-18px;z-index:5;padding:10px 0 12px;background:linear-gradient(180deg,rgba(23,18,11,0),#17120b 18%);display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 8px}
+.recbox{position:static;z-index:auto;flex:none;padding:12px 0 8px;background:#17120b;display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 8px}
 .recbtn{width:132px;height:132px;border-radius:50%;border:6px solid #f3dfa8;background:radial-gradient(circle at 35% 30%,#ff5a4a,#b3180f 70%);color:#fff;font-weight:900;font-size:18px;letter-spacing:.04em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
  box-shadow:0 8px 0 #5c0b06,0 14px 24px rgba(0,0,0,.55);transition:transform .08s,box-shadow .08s}
 .recbtn:active{transform:translateY(5px);box-shadow:0 3px 0 #5c0b06,0 6px 12px rgba(0,0,0,.5)}
@@ -114,11 +114,11 @@ button,a.btn{font:inherit;color:inherit;touch-action:manipulation}
 /* Landscape or wide: recorder sits beside the page */
 @media (min-aspect-ratio:1/1) and (min-width:700px){
   .main{flex-direction:row}
-  .sheet{max-height:none;width:min(430px,42vw);border-top:0;border-left:2px solid rgba(201,160,74,.7);height:100%}
+  .sheet{max-height:none;width:min(430px,42vw);border-top:0;border-left:2px solid rgba(201,160,74,.7);height:100%;min-height:0;overflow-y:auto;align-self:stretch}
   .stage{flex:1;min-width:0}
 }
-@media (max-width:600px){.recbtn{width:104px;height:104px;font-size:16px}.recbtn-dot{width:18px;height:18px}.timer{font-size:22px}}
-@media (max-height:520px){.cbtn{min-height:48px}.top{padding-bottom:3px}.dots{display:none}.recbtn{width:108px;height:108px}}
+@media (max-width:600px){.recbtn{width:96px;height:96px;font-size:16px}.recbtn-dot{width:16px;height:16px}.timer{font-size:22px}.prompt{max-height:min(160px,26vh)}.recbox{padding:8px 0 6px;margin:10px 0 6px}}
+@media (max-height:520px){.cbtn{min-height:48px}.top{padding-bottom:3px}.dots{display:none}.recbtn{width:84px;height:84px}.prompt{max-height:min(112px,30vh)}.privacy{margin:6px 0 8px;padding:8px 10px}.recbox{padding:6px 0 4px;margin:8px 0 4px;gap:4px}.timer{font-size:20px}.status{min-height:0}}
 @media (max-width:420px){.cbtn{font-size:14px;padding:4px}.btn{padding:8px 10px}.title{font-size:13px}#btn-shelf{display:none}}
 @media (prefers-reduced-motion:reduce){
   .panel .art,.panel.in .art{animation:none !important}
