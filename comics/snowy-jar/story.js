@@ -18,7 +18,7 @@
           ] }
       ] },
       { n: 2, dur: 31, panels: [
-        { box: [29, 29, 842, 396], at: 0.5, motion: ["panR", "50% 50%"], fx: [{ t: "snow" }],
+        { box: [29, 29, 842, 396], at: 0, motion: ["panR", "50% 50%"], fx: [{ t: "snow" }],
           beats: [{ t: 5.4, type: "shake" }, { t: 6.3, type: "shake" }],
           lines: [
             { t: 1.0, who: "Caption", say: "Massillon, Ohio. Thanksgiving Day." },
@@ -42,7 +42,7 @@
           lines: [{ t: 26.0, who: "Logan", say: "Is it pie time yet?", note: "Hopeful, hands together." }] }
       ] },
       { n: 3, dur: 29, panels: [
-        { box: [29, 29, 842, 372], at: 0.5, motion: ["panL", "50% 50%"], fx: [],
+        { box: [29, 29, 842, 372], at: 0, motion: ["panL", "50% 50%"], fx: [],
           beats: [{ t: 2.6, type: "pop" }, { t: 4.4, type: "pop" }],
           lines: [{ t: 1.0, who: "Narrator", say: "In Grandma Tina's kitchen, the turkey sizzles and the pot goes pop." }] },
         { box: [29, 414, 415, 372], at: 7.0, motion: ["bob", "50% 60%"], fx: [],
@@ -59,7 +59,7 @@
           lines: [{ t: 23.5, who: "Savannah", say: "We still thank God today!" }] }
       ] },
       { n: 4, dur: 30, panels: [
-        { box: [29, 29, 842, 335], at: 0.5, motion: ["push", "50% 40%"], fx: [],
+        { box: [29, 29, 842, 335], at: 0, motion: ["push", "50% 40%"], fx: [],
           beats: [{ t: 1.1, type: "pop" }],
           lines: [
             { t: 1.0, who: "Narrator", say: "Grandma Tina gasps.", note: "A small gasp." },
@@ -80,7 +80,7 @@
           ] }
       ] },
       { n: 5, dur: 30, panels: [
-        { box: [29, 29, 415, 360], at: 0.5, motion: ["push", "35% 50%"], fx: [],
+        { box: [29, 29, 415, 360], at: 0, motion: ["push", "35% 50%"], fx: [],
           lines: [{ t: 1.0, who: "Savannah", say: "Who went outside today?", note: "Curious. Finger on chin." }] },
         { box: [456, 29, 415, 360], at: 4.0, motion: ["bob", "40% 60%"], fx: [],
           lines: [
@@ -102,7 +102,7 @@
           lines: [{ t: 24.5, who: "Narrator", say: "The snowball hits the Pie Guard right in the chest!" }] }
       ] },
       { n: 6, dur: 32, panels: [
-        { box: [29, 29, 415, 360], at: 0.5, motion: ["push", "35% 45%"], fx: [{ t: "snow" }],
+        { box: [29, 29, 415, 360], at: 0, motion: ["push", "35% 45%"], fx: [{ t: "snow" }],
           lines: [{ t: 1.0, who: "Dad", say: "Slow down, buddy. Slow eyes see more.", note: "Kind and steady." }] },
         { box: [456, 29, 415, 361], at: 5.0, motion: ["pull", "50% 50%"], fx: [{ t: "snow" }],
           lines: [{ t: 5.5, who: "Caption", say: "Logan looks slowly at the porch.", note: "Breathe out slowly." }] },
@@ -120,7 +120,7 @@
           ] }
       ] },
       { n: 7, dur: 29, panels: [
-        { box: [29, 29, 842, 372], at: 0.5, motion: ["push", "50% 50%"], fx: [{ t: "glow", x: 358, y: 252, r: 80, c: "255,214,120" }, { t: "lamp", x: 760, y: 90 }],
+        { box: [29, 29, 842, 372], at: 0, motion: ["push", "50% 50%"], fx: [{ t: "glow", x: 358, y: 252, r: 80, c: "255,214,120" }, { t: "lamp", x: 760, y: 90 }],
           lines: [{ t: 1.0, who: "Narrator", say: "Savannah holds the jar. Logan grins beside her, and the pies wait on the table." }] },
         { box: [29, 414, 415, 372], at: 8.0, motion: ["bob", "40% 50%"], fx: [],
           beats: [{ t: 8.8, type: "pop" }],
@@ -136,7 +136,7 @@
           lines: [{ t: 21.5, who: "Narrator", say: "Savannah and Logan laugh so hard they cover their faces.", note: "Giggle if you can." }] }
       ] },
       { n: 8, dur: 33, panels: [
-        { box: [29, 29, 842, 372], at: 0.5, motion: ["pull", "50% 50%"], fx: [{ t: "glow", x: 809, y: 117, r: 50, c: "255,214,120" }],
+        { box: [29, 29, 842, 372], at: 0, motion: ["pull", "50% 50%"], fx: [{ t: "glow", x: 809, y: 117, r: 50, c: "255,214,120" }],
           lines: [
             { t: 1.0, who: "Caption", say: "The family sits at the long table." },
             { t: 4.2, who: "Narrator", say: "Everyone is there, and the turkey sits in the middle. The Thankful Jar waits on the shelf at the right." }
@@ -149,7 +149,7 @@
           lines: [{ t: 22.5, who: "Narrator", say: "Grandma Tina, the Pie Guard, Savannah, Logan, and Grandpa all smile at the turkey." }] }
       ] },
       { n: 9, dur: 31, panels: [
-        { box: [29, 29, 842, 360], at: 0.5, motion: ["panR", "50% 50%"], fx: [{ t: "glow", x: 463, y: 264, r: 70, c: "255,214,120" }],
+        { box: [29, 29, 842, 360], at: 0, motion: ["panR", "50% 50%"], fx: [{ t: "glow", x: 463, y: 264, r: 70, c: "255,214,120" }],
           lines: [
             { t: 1.0, who: "Caption", say: "After dinner they read the notes from the jar." },
             { t: 5.3, who: "Narrator", say: "Savannah holds a note over the jar." }
@@ -169,7 +169,7 @@
           ] }
       ] },
       { n: 10, dur: 38, panels: [
-        { box: [29, 29, 308, 413], at: 0.5, motion: ["push", "50% 40%"], fx: [],
+        { box: [29, 29, 308, 413], at: 0, motion: ["push", "50% 40%"], fx: [],
           beats: [{ t: 1.2, type: "shake" }],
           lines: [
             { t: 1.0, who: "Pie Guard", say: "Pie can wait?", note: "Shocked." },

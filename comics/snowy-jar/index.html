@@ -13,7 +13,7 @@
 <link rel="icon" href="../../urwin-icon-180.png">
 <title>The Snowy Thankful Jar · Animated · The Urwins</title>
 <link rel="stylesheet" href="../../hs-home.css?v=1">
-<link rel="stylesheet" href="snowy-jar.css?v=2">
+<link rel="stylesheet" href="snowy-jar.css?v=3">
 </head>
 <body>
 <div id="app" class="app">
@@ -30,11 +30,6 @@
   <main class="main">
     <div class="stage" id="stage" aria-label="Comic page">
       <div class="scaler" id="scaler"><div class="flipper" id="flipper"></div></div>
-      <div class="storybar" id="storybar" hidden>
-        <span id="storybar-text">Playing the story</span>
-        <button type="button" class="btn" id="btn-story-pause">Pause</button>
-        <button type="button" class="btn" id="btn-story-stop">Stop</button>
-      </div>
     </div>
 
     <aside class="sheet" id="sheet" aria-label="Narration recorder" hidden>
@@ -62,22 +57,6 @@
         <div class="row-label">Read along</div>
         <ol class="prompt" id="prompt" aria-live="off"></ol>
 
-        <div class="recbox" id="recbox">
-          <button type="button" class="recbtn" id="btn-rec" aria-label="Start recording"><span class="recbtn-dot" aria-hidden="true"></span><span class="recbtn-text" id="rec-text">Record</span></button>
-          <div class="timer" id="rec-timer" aria-live="off">0:00</div>
-          <p class="status" id="rec-status" role="status"></p>
-        </div>
-
-        <div class="review" id="review" hidden>
-          <div class="row-label">Listen to your new take</div>
-          <div class="review-actions">
-            <button type="button" class="btn big" id="btn-review-play">Play</button>
-            <button type="button" class="btn big" id="btn-save-new">Save as a new take</button>
-            <button type="button" class="btn big" id="btn-replace" hidden>Replace the chosen take</button>
-            <button type="button" class="btn big ghost" id="btn-discard">Discard</button>
-          </div>
-        </div>
-
         <div class="row-label" id="takes-label">Saved takes</div>
         <ul class="takes" id="takes" aria-labelledby="takes-label"></ul>
         <div class="player" id="player" hidden>
@@ -96,21 +75,44 @@
           <button type="button" class="btn" id="btn-erase">Erase all my recordings</button>
         </details>
       </div>
+      <div class="dock" id="dock">
+          <div class="recbox" id="recbox">
+            <button type="button" class="recbtn" id="btn-rec" aria-label="Start recording"><span class="recbtn-dot" aria-hidden="true"></span><span class="recbtn-text" id="rec-text">Record</span></button>
+            <div class="recinfo">
+              <div class="timer" id="rec-timer" aria-live="off">0:00</div>
+              <p class="status" id="rec-status" role="status"></p>
+            </div>
+          </div>
+
+          <div class="review" id="review" hidden>
+            <div class="row-label">Listen to your new take</div>
+            <div class="review-actions">
+              <button type="button" class="btn big" id="btn-review-play">Play</button>
+              <button type="button" class="btn big" id="btn-save-new">Save as a new take</button>
+              <button type="button" class="btn big" id="btn-replace" hidden>Replace the chosen take</button>
+              <button type="button" class="btn big ghost" id="btn-discard">Discard</button>
+            </div>
+          </div>
+      </div>
     </aside>
   </main>
 
+  <div class="storybar" id="storybar" hidden>
+    <span id="storybar-text" role="status">Playing the story</span>
+    <button type="button" class="btn" id="btn-story-stop">Stop story</button>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
   <nav class="controls" id="controls" aria-label="Page controls">
     <button type="button" class="cbtn" id="btn-prev" aria-label="Previous page">&#8249; Prev</button>
-    <button type="button" class="cbtn" id="btn-pause" aria-label="Pause the animation" aria-pressed="false">Pause</button>
+    <button type="button" class="cbtn" id="btn-pause" aria-label="Pause the animation">Pause</button>
     <button type="button" class="cbtn" id="btn-replay" aria-label="Replay this page">Replay</button>
     <button type="button" class="cbtn" id="btn-auto" aria-label="Turn pages automatically" aria-pressed="false">Auto-turn</button>
     <button type="button" class="cbtn" id="btn-next" aria-label="Next page">Next &#8250;</button>
   </nav>
-  <div class="dots" id="dots" aria-hidden="true"></div>
 </div>
 <noscript><p style="color:#f5efe2;padding:24px">This comic needs JavaScript. <a href="../index.html" style="color:#E2C06E">Back to the shelf</a></p></noscript>
-<script src="story.js?v=1"></script>
-<script src="snowy-jar.js?v=2"></script>
+<script src="story.js?v=2"></script>
+<script src="snowy-jar.js?v=3"></script>
 <script src="../../hs-home.js?v=1" defer></script>
 </body>
 </html>

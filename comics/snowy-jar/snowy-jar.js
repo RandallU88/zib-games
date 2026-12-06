@@ -5,7 +5,9 @@
   var S = window.JAR_STORY;
   var NP = S.pages.length;
   var $ = function (id) { return document.getElementById(id); };
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduce = !!(reduceMQ && reduceMQ.matches);
+  document.body.classList.toggle("reduce-motion", reduce);
   var ext = (function () { try { return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0 ? "webp" : "jpg"; } catch (e) { return "jpg"; } })();
   var NARRATORS = ["Randall", "Logan", "Savannah", "Katie", "Family"];
   window.__jar = { audioCreated: 0, errors: [] };
@@ -41,21 +43,25 @@
     var obj = { page: page, el: sheet, shade: shade, panels: [], beats: [], bi: 0 };
     page.panels.forEach(function (pn, k) {
       var b = pn.box;
+      /* Ken Burns moves the whole framed panel (wrapper), never the art inside it, so lettering at the panel edges is never cropped. */
+      var pw = el("div", "pw m-" + (page.n === 1 ? "none" : pn.motion[0]));
+      pw.style.left = b[0] + "px"; pw.style.top = b[1] + "px"; pw.style.width = b[2] + "px"; pw.style.height = b[3] + "px";
+      pw.style.transformOrigin = pn.motion[1];
+      pw.style.setProperty("--md", Math.max(8, page.dur - pn.at + 4) + "s");
       var p = el("div", "panel");
-      p.style.left = b[0] + "px"; p.style.top = b[1] + "px"; p.style.width = b[2] + "px"; p.style.height = b[3] + "px";
+      p.style.width = b[2] + "px"; p.style.height = b[3] + "px";
+      pw.appendChild(p);
       if (page.n === 1) { p.style.borderRadius = "0"; p.classList.add("cover"); }
       p.dataset.panel = pn.i;
-      var art = el("img", "art m-" + pn.motion[0]);
+      var art = el("img", "art" + (page.n === 1 ? " m-soft" : ""));
       art.alt = ""; art.draggable = false; art.src = pageImg(page.n);
       art.style.left = (-b[0]) + "px"; art.style.top = (-b[1]) + "px";
-      var fx = pn.motion[1].split(" ");
-      art.style.transformOrigin = (b[0] + parseFloat(fx[0]) / 100 * b[2]) + "px " + (b[1] + parseFloat(fx[1]) / 100 * b[3]) + "px";
-      art.style.setProperty("--md", Math.max(8, page.dur - pn.at + 4) + "s");
+      if (page.n === 1) { var fx = pn.motion[1].split(" "); art.style.transformOrigin = (b[0] + parseFloat(fx[0]) / 100 * b[2]) + "px " + (b[1] + parseFloat(fx[1]) / 100 * b[3]) + "px"; art.style.setProperty("--md", Math.max(8, page.dur - pn.at + 4) + "s"); }
       p.appendChild(art);
-      var po = { pn: pn, el: p, art: art, shown: false, flakes: null };
+      var po = { pn: pn, el: p, pw: pw, art: art, shown: false, flakes: null };
       (pn.fx || []).forEach(function (f) { addFx(po, f, b); });
       obj.panels.push(po);
-      sheet.appendChild(p);
+      sheet.appendChild(pw);
       (pn.beats || []).forEach(function (bt) { obj.beats.push({ t: bt.t, type: bt.type, po: po, done: false }); });
     });
     obj.beats.sort(function (a, b) { return a.t - b.t; });
@@ -111,12 +117,12 @@
   function revealPanel(po, animate) {
     if (po.shown) return;
     po.shown = true;
-    po.el.classList.add("in");
+    po.el.classList.add("in"); po.pw.classList.add("on");
     if (animate && !reduce && po.el.animate) {
       po.el.animate([{ opacity: 0, transform: "translateY(26px) scale(.93)" }, { opacity: 1, transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
     }
   }
-  function hidePanel(po) { po.shown = false; po.el.classList.remove("in"); }
+  function hidePanel(po) { po.shown = false; po.el.classList.remove("in"); po.pw.classList.remove("on"); }
 
   function fireBeat(b) {
     if (reduce || !b.po.el.animate) return;
@@ -186,7 +192,7 @@
     if (dir > 0) {
       obj.el.style.zIndex = 1; old.el.style.zIndex = 2;
       flipper.insertBefore(obj.el, old.el);
-      setPage(to, obj); seek(0, true);
+      setPage(to, obj); seek(0, false);
       old.shade.style.opacity = 1;
       old.shade.animate([{ opacity: 0 }, { opacity: 1, offset: .4 }, { opacity: 0 }], { duration: dur });
       var a = old.el.animate([{ transform: "rotateY(0deg)", opacity: 1 }, { transform: "rotateY(-100deg)", opacity: 1, offset: .85 }, { transform: "rotateY(-105deg)", opacity: 0 }], { duration: dur, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" });
@@ -194,7 +200,7 @@
     } else {
       obj.el.style.zIndex = 2; old.el.style.zIndex = 1;
       flipper.appendChild(obj.el);
-      setPage(to, obj); seek(0, true);
+      setPage(to, obj); seek(0, false);
       var b = obj.el.animate([{ transform: "rotateY(-105deg)", opacity: 0 }, { transform: "rotateY(-100deg)", opacity: 1, offset: .15 }, { transform: "rotateY(0deg)", opacity: 1 }], { duration: dur, easing: "cubic-bezier(.3,.05,.2,1)" });
       b.onfinish = finish;
     }
@@ -239,8 +245,8 @@
     tl.playing = !p; tl.paused = p;
     document.body.classList.toggle("paused", p);
     var b = $("btn-pause");
-    b.textContent = p ? "Play" : "Pause";
-    b.setAttribute("aria-pressed", p ? "true" : "false");
+    b.textContent = p ? "Play animation" : "Pause";
+    b.classList.toggle("is-paused", !!p);
     b.setAttribute("aria-label", p ? "Play the animation" : "Pause the animation");
   }
   function replay() { if (rec.recording) return; seek(0, false); setTimeout(function () { setPaused(false); tl.speed = 1; }, 0); }
@@ -437,11 +443,17 @@
     rb.disabled = false;
     // review
     var rv = $("review"); rv.hidden = !this.pending;
+    $("recbox").classList.toggle("pending", !!this.pending);
     if (this.pending) {
       $("btn-replace").hidden = !selTake(this.pending.narrator, this.pending.key);
     }
     this.renderTakes();
     this.renderCoverage();
+  };
+  rec.showReview = function () {
+    var rv = $("review");
+    var go = function () { if (rv && !rv.hidden && rv.scrollIntoView) { try { rv.scrollIntoView({ block: "nearest" }); } catch (e) { rv.scrollIntoView(false); } } };
+    go(); requestAnimationFrame(go); setTimeout(go, 120);
   };
   rec.highlight = function () {
     var c = tl.cur; if (!c) return;
@@ -526,9 +538,10 @@
     var self = this;
     if (!micSupported()) { this.say("This browser cannot record audio. Try Safari or Chrome on an up to date device. You can still read the comic.", true); return; }
     if (this.recording) return;
+    if (this.pending) { this.say("Save or discard your new take first.", true); this.showReview(); return; }
     stopAudio();
-    var dropped = !!this.pending;
-    this.pending = null; audioTake = null;
+    var dropped = false;
+    audioTake = null;
     var tg = target(), narr = this.narrator;
     this.say("Asking your device for the microphone...");
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
@@ -550,6 +563,7 @@
         setPaused(true);
         self.say("Listen back, then save it, replace your chosen take, or discard it. (" + narr + ", " + tg.label + ")");
         self.render();
+        self.showReview();
       };
       self.startedAt = Date.now(); self.recording = true;
       mr.start(250);
@@ -632,7 +646,7 @@
     if (rec.pending) { rec.say("Save or discard your new take first.", true); return; }
     var narr = rec.narrator, tok = ++story.token;
     story.active = true; story.paused = false;
-    $("storybar").hidden = false; $("btn-story-pause").textContent = "Pause";
+    $("storybar").hidden = false;
     openSheet(false);
     stopAudio();
     (async function () {
@@ -646,7 +660,7 @@
           var pt = selTake(narr, "p" + page.n);
           var panelTakes = page.panels.map(function (pn) { return selTake(narr, "p" + page.n + "." + pn.i); });
           var anyPanel = panelTakes.some(Boolean);
-          storyText("Page " + page.n + " of " + NP + (pt || anyPanel ? ", " + narr + "'s voice" : ", no recording, playing silently"));
+          storyText("Page " + page.n + " of " + NP + (pt || anyPanel ? " \u00b7 " + narr + "'s voice" : " \u00b7 no recording for this page yet"));
           if (anyPanel) {
             tl.hold = true; seek(0, false);
             for (var k = 0; k < page.panels.length; k++) {
@@ -679,19 +693,33 @@
   }
   $("btn-story").addEventListener("click", playStory);
   $("btn-story-stop").addEventListener("click", function () { endStory(); });
-  $("btn-story-pause").addEventListener("click", function () {
+  function toggleStoryPause() {
     story.paused = !story.paused;
-    $("btn-story-pause").textContent = story.paused ? "Resume" : "Pause";
     setPaused(story.paused);
     if (audio) { if (story.paused) audio.pause(); else if (audioTake && !audio.ended && audio.src) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
-  });
+  }
 
   /* ---------------- Wire up ---------------- */
   $("btn-prev").addEventListener("click", prev);
   $("btn-next").addEventListener("click", next);
-  $("btn-pause").addEventListener("click", function () { setPaused(!tl.paused); });
+  $("btn-pause").addEventListener("click", function () { if (story.active) toggleStoryPause(); else setPaused(!tl.paused); });
   $("btn-replay").addEventListener("click", replay);
   $("btn-auto").addEventListener("click", function () { tl.auto = !tl.auto; this.setAttribute("aria-pressed", tl.auto ? "true" : "false"); });
+  function onReduceChange() {
+    var now = !!(reduceMQ && reduceMQ.matches);
+    if (now === reduce) return;
+    reduce = now;
+    document.body.classList.toggle("reduce-motion", reduce);
+    if (turning) { setTimeout(onReduceChange, 800); reduce = !now; return; }
+    var c = tl.cur; if (!c) return;
+    var t = tl.t, old = c;
+    var obj = buildPage(tl.idx);
+    flipper.insertBefore(obj.el, old.el);
+    flipper.removeChild(old.el);
+    tl.cur = obj;
+    seek(t, false);
+  }
+  if (reduceMQ) { if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onReduceChange); else if (reduceMQ.addListener) reduceMQ.addListener(onReduceChange); }
   document.addEventListener("visibilitychange", function () { last = performance.now(); });
   window.addEventListener("error", function (e) { window.__jar.errors.push(String(e.message)); });
 
