@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="A coin"><title>A coin</title>
+<ellipse cx="256" cy="274.0" rx="167" ry="32" fill="#000" opacity="0.12"/>
+<circle cx="256" cy="264.0" r="176" fill="#868D94" stroke="#3A2A1E" stroke-width="5"/>
+<rect x="80" y="248.0" width="352" height="16" fill="#868D94"/>
+<line x1="80" y1="248.0" x2="80" y2="264.0" stroke="#3A2A1E" stroke-width="5"/><line x1="432" y1="248.0" x2="432" y2="264.0" stroke="#3A2A1E" stroke-width="5"/>
+<circle cx="256" cy="248.0" r="176" fill="#A7ADB3" stroke="#3A2A1E" stroke-width="5"/>
+<circle cx="256" cy="248.0" r="147.8" fill="#BFC4C8" stroke="#3A2A1E" stroke-width="3" opacity="1"/>
+<rect x="168.0" y="274.4" width="176.0" height="31.7" fill="#ADB3B9" stroke="#3A2A1E" stroke-width="3"/><rect x="179.6" y="226.9" width="12" height="47.5" fill="#ADB3B9" stroke="#3A2A1E" stroke-width="3"/><rect x="214.8" y="226.9" width="12" height="47.5" fill="#ADB3B9" stroke="#3A2A1E" stroke-width="3"/><rect x="250.0" y="226.9" width="12" height="47.5" fill="#ADB3B9" stroke="#3A2A1E" stroke-width="3"/><rect x="285.2" y="226.9" width="12" height="47.5" fill="#ADB3B9" stroke="#3A2A1E" stroke-width="3"/><rect x="320.4" y="226.9" width="12" height="47.5" fill="#ADB3B9" stroke="#3A2A1E" stroke-width="3"/><path d="M 181.2 226.9 A 74.8 61.6 0 0 1 330.8 226.9 Z" fill="#ADB3B9" stroke="#3A2A1E" stroke-width="3"/>
+<path d="M 159.2 168.8 A 126.7 126.7 0 0 1 273.6 121.3" fill="none" stroke="#fff" stroke-width="10.6" stroke-linecap="round" opacity="0.55"/>
+</svg>

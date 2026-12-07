@@ -1,0 +1,13 @@
+/* Urwin Homeschool · Lesson 11 · merged tokens for both kids (built by lesson-builder) */
+.kid-logan.theme-christmas-together{ --accent:#B12A34; --accent-2:#1F5A3A; --soft:#FFF6E6; }
+.kid-savannah.theme-christmas-together{ --accent:#1B2A4A; --accent-2:#B12A34; --soft:#F3F6FB; }
+.kid-logan.lesson-11{ --hero:url(../lesson-11-logan/logan-hero.png); }
+.kid-savannah.lesson-11{ --hero:url(../lesson-11-savannah/savannah-hero.png); }
+/* Phone hero band. The url() is used in this same file on purpose (Chromium resolves it against this sheet). */
+.kid-logan.lesson-11{ --hero-img-phone:url(../lesson-11-logan/lesson-11-logan-hero-phone.webp); }
+.kid-savannah.lesson-11{ --hero-img-phone:url(../lesson-11-savannah/lesson-11-savannah-hero-phone.webp); }
+@media (max-width:500px){
+  .lesson-11.lessonpage{ --hero-band:1; --hero-band-ratio:1.6; }
+  .lesson-11.lessonpage .hero{ background:var(--hero-img-phone) center top/100% auto no-repeat,var(--card); }
+}
+/* Lesson 11 Christmas Together: Logan holly red + pine, Savannah midnight navy + holly red (set by Forge from the tokens) */

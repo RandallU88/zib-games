@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="A coin"><title>A coin</title>
+<ellipse cx="256" cy="268.0" rx="146" ry="28" fill="#000" opacity="0.12"/>
+<circle cx="256" cy="258.0" r="154" fill="#8E969E" stroke="#3A2A1E" stroke-width="5"/>
+<rect x="102" y="254.0" width="308" height="4" fill="#8E969E"/>
+<line x1="102" y1="254.0" x2="102" y2="258.0" stroke="#3A2A1E" stroke-width="5"/><line x1="410" y1="254.0" x2="410" y2="258.0" stroke="#3A2A1E" stroke-width="5"/>
+<circle cx="256" cy="254.0" r="154" fill="#B2B9C0" stroke="#3A2A1E" stroke-width="5"/>
+<circle cx="256" cy="254.0" r="129.4" fill="#CDD2D7" stroke="#3A2A1E" stroke-width="3" opacity="1"/>
+<path d="M 256 331.0 Q 243.7 254.0 256 177.0" fill="none" stroke="#8E969E" stroke-width="6" stroke-linecap="round"/><ellipse cx="231.4" cy="300.2" rx="23.1" ry="10.8" transform="rotate(30 231.4 300.2)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/><ellipse cx="280.6" cy="300.2" rx="23.1" ry="10.8" transform="rotate(-30 280.6 300.2)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/><ellipse cx="231.4" cy="266.3" rx="23.1" ry="10.8" transform="rotate(30 231.4 266.3)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/><ellipse cx="280.6" cy="266.3" rx="23.1" ry="10.8" transform="rotate(-30 280.6 266.3)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/><ellipse cx="231.4" cy="232.4" rx="23.1" ry="10.8" transform="rotate(30 231.4 232.4)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/><ellipse cx="280.6" cy="232.4" rx="23.1" ry="10.8" transform="rotate(-30 280.6 232.4)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/><ellipse cx="231.4" cy="198.6" rx="23.1" ry="10.8" transform="rotate(30 231.4 198.6)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/><ellipse cx="280.6" cy="198.6" rx="23.1" ry="10.8" transform="rotate(-30 280.6 198.6)" fill="#B5BBC2" stroke="#3A2A1E" stroke-width="3"/>
+<path d="M 171.3 184.7 A 110.9 110.9 0 0 1 271.4 143.1" fill="none" stroke="#fff" stroke-width="9.2" stroke-linecap="round" opacity="0.55"/>
+</svg>

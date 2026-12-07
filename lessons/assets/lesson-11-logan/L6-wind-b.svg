@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-label="A breezy day"><title>A breezy day</title>
+<defs><clipPath id="c"><rect x="10" y="10" width="460" height="460" rx="48"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect x="0" y="0" width="480" height="480" fill="#BFE0F2"/>
+<circle cx="400" cy="80" r="34" fill="#F6D36B" stroke="#3A2A1E" stroke-width="4"/>
+<path d="M0 360 Q 240 335 480 360 L480 480 L0 480 Z" fill="#7DBE6A" stroke="#3A2A1E" stroke-width="4"/>
+<rect x="40" y="280" width="120" height="90" fill="#E8B23A" stroke="#3A2A1E" stroke-width="4"/>
+<rect x="120" y="215" width="22" height="50" fill="#B12A34" stroke="#3A2A1E" stroke-width="4"/>
+<polygon points="28,284 100,226 172,284" fill="#B12A34" stroke="#3A2A1E" stroke-width="4" stroke-linejoin="round"/>
+<rect x="85" y="315" width="30" height="55" fill="#7A4A2A" stroke="#3A2A1E" stroke-width="4"/>
+<circle cx="138" cy="195" r="13" fill="#F4F4F4" stroke="#3A2A1E" stroke-width="3" opacity="0.95"/>
+<circle cx="152" cy="168" r="15" fill="#F4F4F4" stroke="#3A2A1E" stroke-width="3" opacity="0.95"/>
+<circle cx="172" cy="145" r="17" fill="#F4F4F4" stroke="#3A2A1E" stroke-width="3" opacity="0.95"/>
+<circle cx="198" cy="128" r="19" fill="#F4F4F4" stroke="#3A2A1E" stroke-width="3" opacity="0.95"/>
+<g transform="rotate(8 351 370)">
+<rect x="340" y="270" width="22" height="100" fill="#7A4A2A" stroke="#3A2A1E" stroke-width="4"/>
+<ellipse cx="351" cy="235" rx="58" ry="66" fill="#3F8A4A" stroke="#3A2A1E" stroke-width="4"/>
+<ellipse cx="330" cy="225" rx="18" ry="14" fill="#56A35E"/>
+</g>
+<rect x="257" y="150" width="10" height="220" fill="#8E969E" stroke="#3A2A1E" stroke-width="3"/>
+<circle cx="262" cy="146" r="9" fill="#E8B23A" stroke="#3A2A1E" stroke-width="3"/>
+<path d="M 267 160 Q 292 168 317 178 Q 332 200 330 222 Q 302 220 267 225 Z" fill="#B12A34" stroke="#3A2A1E" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="300" cy="300" rx="10" ry="5" transform="rotate(20 300 300)" fill="#56A35E" stroke="#3A2A1E" stroke-width="2.5"/>
+<ellipse cx="318" cy="322" rx="10" ry="5" transform="rotate(-15 318 322)" fill="#56A35E" stroke="#3A2A1E" stroke-width="2.5"/>
+<path d="M 40 120 Q 80 110 120 120" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+</g>
+<rect x="10" y="10" width="460" height="460" rx="48" fill="none" stroke="#3A2A1E" stroke-width="6"/>
+</svg>
