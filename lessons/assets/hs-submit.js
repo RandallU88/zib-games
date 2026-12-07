@@ -21,7 +21,9 @@ async function post(it){
     body:JSON.stringify({kid:it.kid,lesson_id:it.lesson_id,client_ref:it.ref,client_at:it.at,responses})});
   let t='';try{t=await r.text()}catch(e){}
   if(r.ok||r.status===409)return 'ok';
-  if(r.status>=400&&r.status<500&&r.status!==408&&r.status!==429){let m='';try{m=JSON.parse(t).message||''}catch(e){}lastErr=(r.status+' '+m).slice(0,120);return 'reject'}
+  if(r.status>=400&&r.status<500&&r.status!==408&&r.status!==429){let m='';try{m=JSON.parse(t).message||''}catch(e){}lastErr=(r.status+' '+m).slice(0,120);
+    if(/unknown lesson/i.test(m))return 'retry'; /* the lesson is not set up on the server yet: keep it queued and keep retrying, never mark it failed */
+    return 'reject'}
   return 'retry'}
 let lastErr='';
 let busy=false;
@@ -75,6 +77,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('pageshow',()=>{if(pending())setTimeout(flush,300)});
 window.addEventListener('focus',()=>{if(pending())flush()});
 setInterval(()=>{if(pending())flush()},30000);
+function reviveUnknownLesson(){
+  /* A page that ran the older code stored 'failed' for a lesson the server had not set up yet. Put those back in the outbox (same ref, answers untouched). */
+  try{const q=ld(QK,[]);let changed=false;
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=/^urwin\.lessons\.(logan|savannah)\.(lesson-\d{2,3})\.submitted$/.exec(k||'');if(!m)continue;
+      const s=ld(k,null);if(!s||!s.failed||!/unknown lesson/i.test(s.err||''))continue;
+      if(!q.some(x=>x.kid===m[1]&&x.lesson_id===m[2])){q.push({kid:m[1],lesson_id:m[2],ref:s.ref||uuid(),at:s.at||new Date().toISOString()});changed=true}
+      s.failed=false;s.synced=false;delete s.err;if(!s.ref)s.ref=q[q.length-1].ref;sv(k,s)}
+    if(changed)sv(QK,q)}catch(e){}}
 compactOutbox();
+reviveUnknownLesson();
 if(pending())setTimeout(flush,800);
 })();
