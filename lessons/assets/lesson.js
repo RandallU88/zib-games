@@ -14,7 +14,7 @@ function flash(id){const s=document.querySelector('[data-saved="'+id+'"]');if(s)
 const themeClass=D.theme_class||('theme-'+D.theme_word.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
 document.body.classList.add('lessonpage','kid-'+kid,themeClass,D.lesson_id);
 document.body.dataset.theme=D.theme_word;
-const app=document.getElementById('app');const E11=(D.engine|0)>=11;if(E11)document.body.classList.add('e11');
+const app=document.getElementById('app');const E11=(D.engine|0)>=11;if(E11)document.body.classList.add('e11');const E12=(D.engine|0)>=12;if(E12)document.body.classList.add('e12');
 // hero
 const hero=el('div','hero');const ht=el('div','ht');
 ht.append(el('div','kick','Lesson '+parseInt(D.lesson_id.split('-')[1])+' \u00b7 Theme word: '+D.theme_word),el('h1',null,D.title),el('div','meta','Grade '+D.grade+' \u00b7 '+D.subjects.join(', ')+' \u00b7 '+D.est_minutes+(E11&&/min/i.test(D.est_minutes)?'':' min')));
@@ -203,6 +203,7 @@ function ttext(s,i){const tt=s.tappable_text,txt=s.pages[i],w=el('div','tt '+(tt
  return w}
 /* section extras: badges, deferred verse, pick-one advanced cards */
 function e11head(p,s){const tg=p.querySelector('.tag');if(!tg)return;const t=s.tag||'';
+ if(E12&&s.fun)p.classList.add('fun');
  if(/STANDARD CHECK/.test(t)){tg.classList.add('sc');tg.prepend(icon('award','ico w'))}
  if(/ADV/.test(t)){const b=pic('../ui/badge-advanced','Advanced badge','advbadge');tg.after(b)}}
 function e11after(p,s){
@@ -212,7 +213,10 @@ function e11after(p,s){
    const go=el('span','pickgo','Open');h.append(el('span','picknum',String.fromCharCode(65+k)),el('span','picklab',o.label),go);const body=el('div','pickbody');body.hidden=true;let built=false;
    const set=on=>{c.classList.toggle('open',on);c.classList.toggle('closed',!!open&&!on);h.setAttribute('aria-expanded',on);body.hidden=!on;go.textContent=on?'Close':'Open';if(on&&!built){built=true;pickBody(o,body,s)}};
    h.onclick=()=>{open=open===o.id?null:o.id;sv(key,open);cs.forEach(x=>x.set(x.id===open));if(open)c.scrollIntoView({block:'nearest'})};c.append(h,body);wrap.append(c);cs.push({id:o.id,set})});
-  cs.forEach(x=>x.set(x.id===open));p.append(el('p','small how','Pick ONE card and open it. You do not have to do the others.'),wrap)}}
+  cs.forEach(x=>x.set(x.id===open));p.append(el('p','small how',(E12&&s.options.length===1)?'Tap Open if you want a little more. You do not have to.':'Pick ONE card and open it. You do not have to do the others.'),wrap)}}
+/*e12 lesson-12+ (D.engine>=12 only): a section checklist turns green with an All done line when every box is checked*/
+function e12checks(){document.querySelectorAll('.gchk').forEach(g=>{const bs=[...g.querySelectorAll('.chore')];if(!bs.length)return;const msg=el('p','chdone','All done. Great job!');msg.setAttribute('aria-live','polite');g.append(msg);
+ const upd=()=>{const all=bs.every(b=>b.classList.contains('on'));g.classList.toggle('alldone',all);msg.hidden=!all};bs.forEach(b=>b.addEventListener('click',()=>setTimeout(upd,0)));upd()})}
 function pickBody(o,b,s){const t=o.second_text;
  if(t){b.append(el('h3','st',t.title));if(t.image&&t.image!==s.banner)b.append(pic(t.image,t.image_alt||'','banner'));b.append(story({id:o.id+'-text',pages:t.pages,tappable_text:t.tappable_text}))}
  (o.passages||[]).forEach(ps=>{const f=el('figure','passage');f.append(el('h3','st',ps.title));if(ps.image)f.append(pic(ps.image,ps.image_alt||'','banner'));
@@ -321,5 +325,5 @@ onProg=()=>sbUpdate(SUB&&SUB.local(kid,D.lesson_id));
 sbUpdate(SUB&&SUB.local(kid,D.lesson_id));
 if(SUB){window.addEventListener('hs-sync',()=>sbUpdate(SUB.local(kid,D.lesson_id)));SUB.status(kid,[D.lesson_id]).then(m=>sbUpdate(m[D.lesson_id]||null))}
 const ft=el('div','foot');const ra=el('button','linkbtn','Start this lesson over');ra.type='button';ra.onclick=()=>{if(!confirm('Erase all answers and drawings for this lesson?'))return;
- Object.keys(localStorage).filter(k=>k.startsWith(base)&&!k.startsWith(base+'chores')).forEach(k=>localStorage.removeItem(k));location.reload()};ft.append(ra);app.append(ft);if(E11){const hf=homeFab();if(hf)document.body.append(hf)}
+ Object.keys(localStorage).filter(k=>k.startsWith(base)&&!k.startsWith(base+'chores')).forEach(k=>localStorage.removeItem(k));location.reload()};ft.append(ra);app.append(ft);if(E11){const hf=homeFab();if(hf)document.body.append(hf)}if(E12)e12checks();
 })();

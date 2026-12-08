@@ -1,0 +1,13 @@
+/* Urwin Homeschool · Lesson 12 · merged tokens for both kids (built by lesson-builder) */
+.kid-logan.theme-snowy-christmas{ --accent:#D1495B; --accent-2:#2E7D9A; --soft:#EEF7FB; }
+.kid-savannah.theme-snowy-christmas{ --accent:#2E6A8E; --accent-2:#C0394D; --soft:#F2F8FC; }
+.kid-logan.lesson-12{ --hero:url(../lesson-12-logan/logan-hero.png); }
+.kid-savannah.lesson-12{ --hero:url(../lesson-12-savannah/savannah-hero.png); }
+/* Phone hero band. The url() is used in this same file on purpose (Chromium resolves it against this sheet). */
+.kid-logan.lesson-12{ --hero-img-phone:url(../lesson-12-logan/lesson-12-logan-hero-phone.webp); }
+.kid-savannah.lesson-12{ --hero-img-phone:url(../lesson-12-savannah/lesson-12-savannah-hero-phone.webp); }
+@media (max-width:500px){
+  .lesson-12.lessonpage{ --hero-band:1; --hero-band-ratio:1.6; }
+  .lesson-12.lessonpage .hero{ background:var(--hero-img-phone) center top/100% auto no-repeat,var(--card); }
+}
+/* Lesson 12 Snowy Christmas: Logan candy-cane red + glacier teal, Savannah winter blue + candy-cane red (set by Forge from the tokens) */
