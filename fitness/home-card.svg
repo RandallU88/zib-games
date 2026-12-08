@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Fitness">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#2a2014"/><stop offset="1" stop-color="#0a0908"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a6"/><stop offset=".55" stop-color="#C9A04A"/><stop offset="1" stop-color="#8a6424"/></linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<rect x="400" y="190" width="400" height="420" rx="26" fill="none" stroke="#C9A04A" stroke-opacity=".6" stroke-width="3"/>
+<rect x="412" y="202" width="376" height="396" rx="18" fill="none" stroke="#C9A04A" stroke-opacity=".3" stroke-width="2"/>
+<g fill="url(#gold)" transform="translate(600 400) rotate(-28)">
+<rect x="-190" y="-14" width="380" height="28" rx="8"/>
+<rect x="-170" y="-80" width="44" height="160" rx="12"/>
+<rect x="126" y="-80" width="44" height="160" rx="12"/>
+<rect x="-220" y="-54" width="38" height="108" rx="12"/>
+<rect x="182" y="-54" width="38" height="108" rx="12"/>
+</g>
+</svg>

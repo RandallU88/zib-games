@@ -1,0 +1,13 @@
+{
+  "videos": [
+    {
+      "id": "2026-12-08",
+      "title": "Morning Workout",
+      "date": "2026-12-08",
+      "file": "videos/Kids-Workout-Tue-Dec-8.mp4",
+      "poster": "videos/Kids-Workout-Tue-Dec-8.jpg",
+      "minutes": 15,
+      "note": "Warmup, strength and cooldown for Savannah and Logan."
+    }
+  ]
+}
