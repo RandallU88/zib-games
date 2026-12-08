@@ -354,7 +354,7 @@ function render(d){
   const by={};for(const L of d.lessons){(by[L.kid]=by[L.kid]||[]).push(L)}
   const nums=[...new Set(d.lessons.map(L=>L.num).filter(n=>n!=null))].sort((a,b)=>b-a);
   const tt=$('totals');tt.textContent='';
-  for(const [k,n,g] of KIDS){const ls=by[k]||[];const done=ls.filter(L=>L.submission).length;const c=el('div','tot');const im=el('img');im.src='../../lessons/assets/avatars/'+k+'-avatar.webp?v=2';im.alt='';
+  for(const [k,n,g] of KIDS){const ls=by[k]||[];const done=ls.filter(L=>L.submission).length;const c=el('div','tot');const im=el('img');im.src='../../lessons/assets/avatars/'+k+'-avatar.webp?v=3';im.alt='';
     const tx=el('div');tx.append(el('b',null,n),el('span',null,done+' of '+ls.length+' lessons submitted \u00b7 '+g));c.append(im,tx);tt.append(c)}
   renderGrid(d,by,nums);
   paint();
