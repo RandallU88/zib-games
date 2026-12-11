@@ -1,6 +1,15 @@
 {
   "videos": [
     {
+      "id": "2026-12-11",
+      "title": "Lower Body & Cardio",
+      "date": "2026-12-11",
+      "file": "videos/Kids-Workout-Fri-Dec-11.mp4",
+      "poster": "videos/Kids-Workout-Fri-Dec-11.jpg",
+      "minutes": 21,
+      "note": "Warmup, 3 rounds of squats, star jumps, lunges, skaters, mountain climbers, and cooldown for Savannah and Logan."
+    },
+    {
       "id": "2026-12-08",
       "title": "Morning Workout",
       "date": "2026-12-08",
