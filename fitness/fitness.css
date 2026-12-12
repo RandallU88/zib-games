@@ -63,3 +63,20 @@ video{display:block;background:#000;max-width:100%;width:auto;aspect-ratio:9/16;
  .item{min-height:56px}.item img{height:48px;width:28px}
  .side h3{font-size:17px;margin:0 0 6px}
 }
+/* All Workouts running list (Dec 12, 2026) */
+.item{min-height:80px;padding:10px 14px;transition:border-color .15s,box-shadow .15s,background .15s}
+.item img{width:44px;height:78px}
+.item .txt{display:block;flex:1;min-width:0}
+.item .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.item .tags:empty{display:none}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 10px;line-height:1.5}
+.tag.newest{color:#f3dfa8;border:1.5px solid rgba(201,160,74,.8);background:rgba(201,160,74,.12)}
+.tag.playing{color:#241a06;background:var(--g2)}
+.item.active,.item[aria-current="true"]{border-color:var(--g2);border-width:2px;background:linear-gradient(180deg,#2a2110,#17120b);box-shadow:0 0 0 3px rgba(226,192,110,.45)}
+.item:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.side h3{letter-spacing:.02em}
+@media (orientation:landscape) and (max-height:500px){
+ .item{min-height:56px;padding:6px 10px}.item img{height:48px;width:28px}
+ .item .tags{margin-top:3px}
+ .tag{font-size:11px;padding:1px 8px}
+}

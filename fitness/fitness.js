@@ -1,4 +1,4 @@
-/* Urwin Homeschool Fitness: plays the newest workout, lists earlier ones. Data: videos.json */
+/* Urwin Homeschool Fitness: plays the newest workout and shows a running "All Workouts" list. Data: videos.json */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -21,7 +21,7 @@
   function sub(x) {
     var bits = [fmtDate(x.date)];
     if (x.minutes) bits.push(x.minutes + ' min');
-    return bits.filter(Boolean).join(' · ');
+    return bits.filter(Boolean).join(' \u00b7 ');
   }
   function show(el, on) { el.hidden = !on; }
 
@@ -42,7 +42,7 @@
     v.poster = x.poster || '';
     v.src = x.file;
     v.load();
-    $('kick').textContent = x === vids[0] ? "Today's workout" : 'Earlier workout';
+    $('kick').textContent = (x === vids[0] ? 'Newest workout' : 'Workout') + (sub(x) ? ' \u00b7 ' + sub(x) : '');
     $('title').textContent = x.title || 'Workout';
     $('note').textContent = x.note || sub(x);
     $('cur').textContent = '0:00'; $('dur').textContent = '0:00'; $('seek').value = 0;
@@ -53,21 +53,48 @@
     if (autoplay) { var p = v.play(); if (p && p.catch) p.catch(function () { setPlayUi(); }); }
   }
 
+  function bringPlayerIntoView() {
+    // On stacked layouts (portrait, phones) scroll so the player is visible after picking a workout.
+    var side = window.matchMedia('(orientation: landscape) and (min-width: 700px)');
+    if (side.matches) return;
+    var top = document.querySelector('.top');
+    var y = top ? top.getBoundingClientRect().top + window.pageYOffset : 0;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+  }
+
   function renderList() {
     var ul = $('list'); ul.innerHTML = '';
-    var others = vids.filter(function (x) { return x !== cur; });
-    show($('side'), vids.length > 1);
-    others.forEach(function (x) {
+    show($('side'), vids.length > 0);
+    vids.forEach(function (x, i) {
+      var active = x === cur;
       var li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.className = 'item';
+      b.type = 'button'; b.className = 'item' + (active ? ' active' : '');
+      b.setAttribute('data-id', x.id || x.date || '');
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) b.setAttribute('aria-current', 'true');
       if (x.poster) { var im = document.createElement('img'); im.alt = ''; im.src = x.poster; im.loading = 'lazy'; b.appendChild(im); }
+      var w = document.createElement('span'); w.className = 'txt';
       var t = document.createElement('span'); t.className = 't'; t.textContent = x.title || 'Workout';
-      var s = document.createElement('span'); s.className = 's'; s.textContent = (x === vids[0] ? 'Newest · ' : '') + sub(x);
-      var w = document.createElement('span'); w.appendChild(t); w.appendChild(s); b.appendChild(w);
-      b.addEventListener('click', function () { load(x, true); window.scrollTo(0, 0); });
+      var s = document.createElement('span'); s.className = 's'; s.textContent = sub(x);
+      w.appendChild(t); w.appendChild(s);
+      var tags = document.createElement('span'); tags.className = 'tags';
+      if (i === 0) { var n = document.createElement('span'); n.className = 'tag newest'; n.textContent = 'Newest'; tags.appendChild(n); }
+      if (active) { var p = document.createElement('span'); p.className = 'tag playing'; p.textContent = 'Playing'; p.setAttribute('data-state', ''); tags.appendChild(p); }
+      if (tags.childNodes.length) w.appendChild(tags);
+      b.appendChild(w);
+      b.setAttribute('aria-label', (x.title || 'Workout') + ', ' + sub(x) + (i === 0 ? ', newest' : '') + (active ? ', selected' : ''));
+      b.addEventListener('click', function () {
+        if (x !== cur) load(x, true);
+        else if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () { setPlayUi(); }); }
+        bringPlayerIntoView();
+      });
       li.appendChild(b); ul.appendChild(li);
     });
-    $('side').querySelector('h3').textContent = cur === vids[0] ? 'Earlier workouts' : 'More workouts';
+  }
+
+  function updateBadge() {
+    var el = $('list').querySelector('.tag.playing');
+    if (el) el.textContent = 'Playing';
   }
 
   $('play').addEventListener('click', function () {
@@ -89,11 +116,11 @@
     sk.value = Math.round(v.currentTime / v.duration * 1000); $('cur').textContent = fmtTime(v.currentTime);
   });
   v.addEventListener('loadedmetadata', function () { $('dur').textContent = fmtTime(v.duration); });
-  ['play','pause','ended'].forEach(function (e) { v.addEventListener(e, setPlayUi); });
+  ['play','pause','ended'].forEach(function (e) { v.addEventListener(e, function () { setPlayUi(); }); });
   v.addEventListener('error', function () { if (cur) fail('This workout video could not load. Check your connection and reload the page.'); });
 
   var req = new XMLHttpRequest();
-  req.open('GET', 'videos.json?t=' + Date.now());
+  req.open('GET', 'videos.json?v=2&t=' + Date.now());
   req.onload = function () {
     var data;
     try { data = JSON.parse(req.responseText); } catch (e) { return fail('The workout list could not be read.'); }

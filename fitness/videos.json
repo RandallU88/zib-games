@@ -1,6 +1,15 @@
 {
   "videos": [
     {
+      "id": "2026-12-12",
+      "title": "Mixed Full Body",
+      "date": "2026-12-12",
+      "file": "videos/Kids-Workout-Sat-Dec-12.mp4",
+      "poster": "videos/Kids-Workout-Sat-Dec-12.jpg",
+      "minutes": 23,
+      "note": "Warmup, 3 rounds of squats, lunges, skaters, mountain climbers, plank, star jumps, and cooldown for Savannah and Logan."
+    },
+    {
       "id": "2026-12-11",
       "title": "Lower Body & Cardio",
       "date": "2026-12-11",
