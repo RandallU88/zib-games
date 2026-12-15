@@ -1,0 +1,18 @@
+/* Urwin Homeschool · Lesson 13 · merged tokens for both kids (built by lesson-builder) */
+.kid-logan.theme-snow-day-poster{ --accent:#B34D20; --accent-2:#6A5BA6; --soft:#FFF3E4; }
+.kid-savannah.theme-snow-day-poster{ --accent:#6A4C93; --accent-2:#A9531B; --soft:#FBF3EA; }
+.kid-logan.lesson-13{ --hero:url(../lesson-13-logan/logan-hero.png); }
+.kid-savannah.lesson-13{ --hero:url(../lesson-13-savannah/savannah-hero.png); }
+/* Phone hero band. The url() is used in this same file on purpose (Chromium resolves it against this sheet). */
+.kid-logan.lesson-13{ --hero-img-phone:url(../lesson-13-logan/lesson-13-logan-hero-phone.webp); }
+.kid-savannah.lesson-13{ --hero-img-phone:url(../lesson-13-savannah/lesson-13-savannah-hero-phone.webp); }
+@media (max-width:500px){
+  .lesson-13.lessonpage{ --hero-band:1; --hero-band-ratio:1.6; }
+  .lesson-13.lessonpage .hero{ background:var(--hero-img-phone) center top/100% auto no-repeat,var(--card); }
+}
+/* Lesson 13 Snow Day Poster: warm sunrise peach, lavender shadows, mustard and cocoa. Logan burnt orange + violet, Savannah plum + burnt orange. */
+/* Lesson 13 drawing and maze pads keep their 8:5 picture shape on every screen so the whole maze, start and finish always show */
+.lesson-13 .pad.drawbg{aspect-ratio:8/5;height:auto!important;background-size:100% 100%}
+/* The pencil, eraser and undo buttons sit just ABOVE the picture pads (not on top of them), so they never hide part of a maze or drawing */
+.lesson-13 .pad.drawbg{overflow:visible;margin-top:60px}
+.lesson-13 .pad.drawbg .tools{top:-56px;right:0}
