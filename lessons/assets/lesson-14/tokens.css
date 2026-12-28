@@ -1,0 +1,18 @@
+/* Urwin Homeschool · Lesson 14 · merged tokens for both kids (built by lesson-builder) */
+.kid-logan.theme-midnight-clocktower{ --accent:#8C691D; --accent-2:#2B2F6B; --soft:#FBF6EA; }
+.kid-savannah.theme-midnight-clocktower{ --accent:#2B2F6B; --accent-2:#C9962A; --soft:#F7F4EC; }
+.kid-logan.lesson-14{ --hero:url(../lesson-14-logan/logan-hero.png); }
+.kid-savannah.lesson-14{ --hero:url(../lesson-14-savannah/savannah-hero.png); }
+/* Phone hero band. The url() is used in this same file on purpose (Chromium resolves it against this sheet). */
+.kid-logan.lesson-14{ --hero-img-phone:url(../lesson-14-logan/lesson-14-logan-hero-phone.webp); }
+.kid-savannah.lesson-14{ --hero-img-phone:url(../lesson-14-savannah/lesson-14-savannah-hero-phone.webp); }
+@media (max-width:500px){
+  .lesson-14.lessonpage{ --hero-band:1; --hero-band-ratio:1.6; }
+  .lesson-14.lessonpage .hero{ background:var(--hero-img-phone) center top/100% auto no-repeat,var(--card); }
+}
+/* Lesson 14 Midnight Clocktower Festival: deep indigo night, sparkling midnight gold, warm lantern light. Logan gold + indigo, Savannah indigo + gold (set by Forge from the tokens) */
+/* Lesson 14 drawing and maze pads keep their 8:5 picture shape on every screen so the whole maze, start and finish always show */
+.lesson-14 .pad.drawbg{aspect-ratio:8/5;height:auto!important;background-size:100% 100%}
+/* The pencil, eraser and undo buttons sit just ABOVE the picture pads (not on top of them), so they never hide part of a maze or drawing */
+.lesson-14 .pad.drawbg{overflow:visible;margin-top:60px}
+.lesson-14 .pad.drawbg .tools{top:-56px;right:0}
